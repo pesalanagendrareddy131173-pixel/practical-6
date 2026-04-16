@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Carousel</title>
+
+<style>
+
+body{
+  font-family: Arial;
+  background:#f5f5f5;
+  margin:0;
+}
+
+/* Container */
+.carousel{
+  width:90%;
+  margin:40px auto;
+  position:relative;
+  overflow:hidden;
+  border-radius:15px;
+}
+
+/* Slides */
+.slides{
+  display:flex;
+  transition:0.5s;
+}
+
+.slide{
+  min-width:100%;
+  position:relative;
+}
+
+.slide img{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* Text Content */
+.content{
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.content h2{
+  margin:0;
+}
+
+.content p{
+  color:gray;
+}
+
+/* Buttons */
+.btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.5);
+  color:white;
+  border:none;
+  padding:10px;
+  cursor:pointer;
+  border-radius:50%;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+/* Dots */
+.dots{
+  text-align:center;
+  margin-top:10px;
+}
+
+.dot{
+  height:60px;
+  width:15px;
+  margin:5px;
+  display:inline-block;
+  background:#ccc;
+  border-radius:5px;
+}
+
+.active{
+  background:#007bff;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 style="margin-left:5%;">Image Carousel</h2>
+
+<div class="carousel">
+
+  <div class="slides" id="slides">
+
+    <!-- Slide 1 (Nature) -->
+    <div class="slide">
+      <img src="https://imgs.search.brave.com/Vahwjln45n1dO07EzBN7efbjw-R28mnJncFDraaeG7Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9wdXJl/LWJlYXV0aWZ1bC1u/YXR1cmFsLWJlYWNo/LTAyLTIyMTI3NjM2/LmpwZw">
+      <div class="content">
+        <h2>Nature Escape</h2>
+        <p>Relax and enjoy peaceful beaches and natural beauty.</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 (Technology) -->
+    <div class="slide">
+      <img src="https://imgs.search.brave.com/5TS9fcSbySirrPgxaiffsnDyAEev1z0xukIl6deMxV4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNDkv/Mzk2Lzg4My9zbWFs/bC9lbmRsZXNzLXJv/YWQtb2YtdHJhdmVs/LW9uLXJ1cmFsLWhp/Z2h3YXlzLXRoZXJl/LWFyZS1uYXR1cmFs/LXRyZWVzLW9uLWJv/dGgtc2lkZXMtb2Yt/dGhlLXJvYWQtcGhv/dG8uanBlZw">
+      <div class="content">
+        <h2>Natures Call</h2>
+        <p>Explore the world without social media.</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 (City) -->
+    <div class="slide">
+      <img src="https://imgs.search.brave.com/Nh9Igo6ZyA47K7nQ9j-8C1Drj-X-pmivrtv1cmxpq1w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMudW5zcGxhc2gu/Y29tL3Bob3RvLTE0/NjIyNTg0MDk2ODIt/NzMxNDQ1MjUzNzU3/P2ZtPWpwZyZxPTYw/Jnc9MzAwMCZhdXRv/PWZvcm1hdCZmaXQ9/Y3JvcCZpeGxpYj1y/Yi00LjEuMCZpeGlk/PU0zd3hNakEzZkRC/OE1IeHpaV0Z5WTJo/OE1UbDhmR05wZEhr/bE1qQnNhV2RvZEhO/OFpXNThNSHg4TUh4/OGZEQT0">
+      <div class="content">
+        <h2>City Lights </h2>
+        <p>Experience the vibrant life of modern cities at night.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Buttons -->
+  <button class="btn prev" onclick="moveSlide(-1)">❮</button>
+  <button class="btn next" onclick="moveSlide(1)">❯</button>
+
+</div>
+
+<!-- Dots -->
+<div class="dots">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+<script>
+
+let index = 0;
+const slides = document.getElementById("slides");
+const dots = document.querySelectorAll(".dot");
+
+function moveSlide(step){
+  index += step;
+
+  if(index > 2) index = 0;
+  if(index < 0) index = 2;
+
+  slides.style.transform = `translateX(-${index * 100}%)`;
+
+  dots.forEach(dot => dot.classList.remove("active"));
+  dots[index].classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
